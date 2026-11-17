@@ -24,3 +24,17 @@ dependencyResolutionManagement {
 
 rootProject.name = "Drimok"
 include(":app")
+
+// Core modules
+include(":core:common")
+include(":core:model")
+include(":core:designsystem")
+include(":core:domain")
+include(":core:data")
+include(":core:database")
+
+// Feature modules
+include(":feature:home")
+include(":feature:agenda")
+include(":feature:goals")
+include(":feature:history")

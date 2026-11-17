@@ -46,10 +46,22 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     testImplementation(libs.junit)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    implementation(libs.androidx.navigation.compose)
+
+    // Feature modules
+    implementation(project(":feature:home"))
+    implementation(project(":feature:agenda"))
+    implementation(project(":feature:goals"))
+    implementation(project(":feature:history"))
+
+    // Data layer
+    implementation(project(":core:data"))
+
+    implementation(project(":core:designsystem"))
 }
