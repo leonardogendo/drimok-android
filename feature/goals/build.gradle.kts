@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
@@ -12,10 +13,24 @@ android {
     defaultConfig {
         minSdk = 26
     }
+
+    buildFeatures {
+        compose = true
+    }
 }
 
 dependencies {
+    // Compose
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+
+    // Drimok modules
     implementation(project(":core:domain"))
     implementation(project(":core:model"))
     implementation(project(":core:designsystem"))
+
+    // Debug tooling
+    debugImplementation(libs.androidx.compose.ui.tooling)
 }

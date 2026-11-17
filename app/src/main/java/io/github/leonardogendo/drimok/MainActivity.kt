@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import io.github.leonardogendo.drimok.core.designsystem.theme.DrimokTheme
-import io.github.leonardogendo.drimok.navigation.AppNavHost
+import io.github.leonardogendo.drimok.navigation.AppShell
 
 class MainActivity : ComponentActivity() {
 
@@ -16,7 +16,11 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             DrimokTheme {
-                AppNavHost()
+                AppShell(
+                    onAddActivity = {
+                        // Activity creation flow will be implemented later.
+                    },
+                )
             }
         }
     }
