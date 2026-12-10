@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -34,9 +35,7 @@ fun DailyOverview(
     modifier: Modifier = Modifier,
 ) {
     val totalActivities =
-        uiState.completedActivities +
-                uiState.missedActivities +
-                uiState.plannedActivities
+        uiState.completedActivities + uiState.missedActivities + uiState.plannedActivities
 
     val progress = if (totalActivities > 0) {
         (
@@ -79,7 +78,7 @@ fun DailyOverview(
             fontWeight = FontWeight.Bold,
         )
 
-        Spacer(modifier = Modifier.size(4.dp))
+        Spacer(modifier = Modifier.height(4.dp))
 
         Text(
             text = uiState.dateLabel,
@@ -87,11 +86,10 @@ fun DailyOverview(
             fontSize = 16.sp,
         )
 
-        Spacer(modifier = Modifier.size(24.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Start,
         ) {
             DailyProgressIndicator(
                 completed = uiState.completedActivities,
