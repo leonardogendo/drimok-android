@@ -16,11 +16,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             DrimokTheme {
-                AppShell(
-                    onAddActivity = {
-                        // Activity creation flow will be implemented later.
-                    },
-                )
+                AppShell()
             }
         }
     }
